@@ -1,0 +1,12 @@
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.style.opacity = 1;
+      el.style.transform = 'translateY(0)';
+      el.style.transition = '0.8s';
+    }
+  });
+});
